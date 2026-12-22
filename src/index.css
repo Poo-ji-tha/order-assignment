@@ -1,0 +1,1132 @@
+/* ********************************************************************************************
+ *   COPYRIGHT (C) 2026 TONAL
+ *   The reproduction, transmission or use of this document/file or its
+ *   contents is not permitted without  written authorization.
+ *   Offenders will be liable for damages. All rights reserved.
+ *---------------------------------------------------------------------------
+ *   Purpose:  index.css file - global stylesheet with Tailwind layers and design tokens
+ *   Project:  Tonal Order Assignment Tool
+ *   Version:  2.0
+ *   Compiler: REACT + VITE
+ *   IDE:      VS Code
+ ********************************************************************************************/
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap");
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #f5f6f8;
+  --surface: #ffffff;
+  --surface2: #f8f9fb;
+  --surface3: #f1f3f7;
+  --border: #e8eaef;
+  --border2: #c5cad8;
+  --accent: #2563eb;
+  --accent2: #1d4ed8;
+  --accent3: #16a34a;
+  --warn: #d97706;
+  --danger: #dc2626;
+  --text: #0f1523;
+  --text2: #4b5468;
+  --text3: #9199ab;
+  --teal: #0891b2;
+  --amber: #d97706;
+  --purple: #7c3aed;
+  --pink: #db2777;
+  --green: #16a34a;
+  --blue: #2563eb;
+  --sidebar-w: 240px;
+  --header-h: 54px;
+  --radius: 14px;
+  --radius-sm: 8px;
+}
+
+/* ─── RESET ─── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+.ant-typography,
+.ant-btn,
+.ant-input,
+.ant-select,
+.ant-table {
+  font-family: "Plus Jakarta Sans", sans-serif !important;
+}
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Coverage map markers stay compact until hovered, then reveal their detail
+   tooltip without changing the map layout. */
+.coverage-pin {
+  align-items: center;
+  display: flex;
+  height: 18px;
+  justify-content: center;
+  width: 18px;
+  transition: transform 160ms ease, filter 160ms ease;
+  transform-origin: center;
+}
+
+.coverage-pin > span {
+  border: 2px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.35);
+  display: block;
+  height: 14px;
+  width: 14px;
+}
+
+.coverage-pin:hover {
+  z-index: 1000 !important;
+  filter: saturate(1.35) drop-shadow(0 3px 4px rgba(15, 23, 42, 0.35));
+  transform: scale(1.22) translateY(-3px);
+}
+
+.coverage-tooltip .leaflet-tooltip-content {
+  margin: 0;
+}
+
+.coverage-tooltip {
+  border: 1px solid #bfdbfe !important;
+  border-radius: 8px !important;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.18) !important;
+  color: #1e293b !important;
+  font-size: 12px;
+  line-height: 1.45;
+  padding: 8px 10px !important;
+}
+
+.coverage-cluster {
+  align-items: center;
+  background: linear-gradient(135deg, #2563eb, #0891b2);
+  border: 3px solid rgba(255, 255, 255, 0.9);
+  border-radius: 999px;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+  color: #fff;
+  display: flex;
+  font-size: 11px;
+  font-weight: 700;
+  justify-content: center;
+  height: 34px;
+  width: 34px;
+  text-align: center;
+  text-shadow: 0 1px 2px rgba(15, 23, 42, 0.35);
+  transition: transform 160ms ease, filter 160ms ease;
+}
+
+.coverage-cluster:hover {
+  filter: saturate(1.2) brightness(1.08);
+  transform: scale(1.08);
+}
+
+/* ─── GLOBAL TYPOGRAPHY SCALE (matches reference design) ─── */
+input,
+select,
+textarea,
+button {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 13px;
+}
+
+label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text2);
+  letter-spacing: 0.3px;
+}
+
+/* Page header utilities */
+.page-title {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+.page-sub {
+  font-size: 13px;
+  color: var(--text2);
+  margin-top: 3px;
+}
+.section-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+/* Tables — consistent header / cell typography */
+table th {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--text3);
+}
+table td {
+  font-size: 13px;
+  vertical-align: middle;
+}
+
+/* Ant Design overrides — keep type scale uniform */
+.ant-typography,
+.ant-btn,
+.ant-input,
+.ant-input-affix-wrapper,
+.ant-select,
+.ant-select-selector,
+.ant-select-item,
+.ant-table,
+.ant-table-cell,
+.ant-modal,
+.ant-modal-title,
+.ant-form-item-label > label,
+.ant-message,
+.ant-tooltip-inner {
+  font-family: "Plus Jakarta Sans", sans-serif !important;
+}
+
+/* ─── BUTTONS ─── flat, no transforms / shimmer / ripple (matches reference HTML) */
+.ant-btn {
+  font-size: 13px;
+  font-weight: 600;
+}
+.ant-btn-primary:not(:disabled):not(.ant-btn-loading) {
+  background: var(--accent);
+  color: #fff;
+}
+.ant-btn-primary:not(:disabled):not(.ant-btn-loading):hover {
+  background: var(--accent2);
+}
+.ant-btn-default:not(:disabled):not(.ant-btn-loading):hover {
+  border-color: var(--accent) !important;
+  color: var(--accent) !important;
+}
+
+/* ── SEARCH INPUT (.oa-search) ── flat bordered input, no gradient/shimmer */
+.oa-search {
+  position: relative;
+  display: inline-block;
+  border-radius: 8px;
+}
+.oa-search > .ant-input-affix-wrapper {
+  border: 1px solid var(--border) !important;
+  background: #fff !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+  padding: 6px 12px !important;
+}
+.oa-search > .ant-input-affix-wrapper:focus,
+.oa-search > .ant-input-affix-wrapper:focus-within {
+  border-color: var(--accent) !important;
+  box-shadow: none !important;
+}
+.oa-search .ant-input {
+  background: transparent !important;
+}
+.oa-search-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+}
+
+/* ── EDIT BUTTON (.oa-edit-btn) ── flat ghost button (matches HTML .btn-ghost.btn-xs) */
+.oa-edit-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text2);
+  background: transparent;
+  border: 1px solid var(--border);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.oa-edit-btn:hover {
+  color: var(--text);
+  background: var(--surface3);
+  border-color: var(--border);
+}
+
+/* ── STATUS TOGGLE BUTTON (.oa-toggle-btn) ── solid button, orange for
+   Deactivate / green for Activate (matches the reference design) ── */
+.oa-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 5px 14px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #fff;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+.oa-toggle-btn.deactivate {
+  background: var(--warn);
+  border-color: var(--warn);
+}
+.oa-toggle-btn.deactivate:hover {
+  background: #b45309;
+  border-color: #b45309;
+}
+.oa-toggle-btn.activate {
+  background: var(--accent3);
+  border-color: var(--accent3);
+}
+.oa-toggle-btn.activate:hover {
+  background: #15803d;
+  border-color: #15803d;
+}
+
+/* ── DYNAMIC FORM MODAL (Add / Edit) — flat white header (matches HTML .modal) ── */
+.oa-dynamic-form-modal .ant-modal-content,
+.oa-dynamic-form-modal .oa-form-content {
+  padding: 0 !important;
+  overflow: hidden;
+  border-radius: 14px !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12) !important;
+}
+.oa-dynamic-form-modal .ant-modal-close {
+  color: var(--text2) !important;
+  top: 14px !important;
+  inset-inline-end: 16px !important;
+  z-index: 2;
+}
+.oa-dynamic-form-modal .ant-modal-close:hover {
+  background: var(--surface3) !important;
+}
+
+/* ── BATCH IMPORT MODAL — same flat polish as the dynamic form ── */
+.oa-batch-modal .ant-modal-content,
+.oa-batch-modal .oa-batch-content {
+  padding: 0 !important;
+  overflow: hidden;
+  border-radius: 14px !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12) !important;
+}
+.oa-batch-modal .ant-modal-close {
+  color: var(--text2) !important;
+  top: 14px !important;
+  inset-inline-end: 16px !important;
+  z-index: 2;
+}
+.oa-batch-modal .ant-modal-close:hover {
+  background: var(--surface3) !important;
+}
+
+.oa-form-header {
+  display: flex;
+  align-items: center;
+  padding: 18px 20px;
+  background: var(--surface);
+  color: var(--text);
+  border-bottom: 1px solid var(--border);
+}
+.oa-form-header-orb-1,
+.oa-form-header-orb-2,
+.oa-form-header-icon,
+.oa-form-header-sub {
+  display: none;
+}
+.oa-form-header-title {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  color: var(--text);
+}
+.oa-form-body {
+  padding: 20px;
+  max-height: 70vh;
+  overflow-y: auto;
+}
+.oa-form-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 14px 20px;
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+}
+.oa-form-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text2);
+  letter-spacing: 0.2px;
+  margin-bottom: 6px;
+}
+/* Inputs inside the dynamic form — soft border, focus ring (no animation) */
+.oa-dynamic-form-modal .ant-input,
+.oa-dynamic-form-modal .ant-input-affix-wrapper,
+.oa-dynamic-form-modal .ant-select-selector,
+.oa-dynamic-form-modal .ant-picker {
+  border-radius: 8px !important;
+}
+.oa-dynamic-form-modal .ant-input:focus,
+.oa-dynamic-form-modal .ant-input-focused,
+.oa-dynamic-form-modal .ant-input-affix-wrapper-focused,
+.oa-dynamic-form-modal .ant-select-focused .ant-select-selector,
+.oa-dynamic-form-modal .ant-picker-focused {
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15) !important;
+}
+
+/* ── Custom pagination row ── flat, no gradient/transform/pulse */
+.oa-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.oa-page-btn {
+  min-width: 34px;
+  height: 34px;
+  padding: 0 10px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text2);
+  background: #fff;
+  border: 1px solid var(--border);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.oa-page-btn:hover:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.oa-page-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.oa-page-btn.active {
+  background: var(--accent);
+  color: #fff !important;
+  border-color: var(--accent);
+}
+.oa-page-arrow {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1;
+}
+.oa-page-info {
+  font-size: 12px;
+  color: var(--text2);
+  font-weight: 500;
+}
+.oa-page-info strong {
+  color: var(--text);
+  font-weight: 700;
+}
+.ant-input,
+.ant-input-affix-wrapper input,
+.ant-select-selection-item,
+.ant-picker-input > input {
+  font-size: 13px;
+}
+.ant-table-thead > tr > th {
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--text3) !important;
+}
+.ant-table-tbody > tr > td {
+  font-size: 13px !important;
+}
+.ant-modal-title {
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.01em;
+}
+.ant-form-item-label > label {
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  color: var(--text2) !important;
+}
+
+/* ════════════════════════════════════════════════════════════════════
+   REFERENCE HTML COMPONENT CLASSES — ported 1:1 from the design mock
+   (order-assignment-text fixed version.html) so React markup using these
+   class names renders exactly like the HTML. Animations intentionally omitted.
+   ════════════════════════════════════════════════════════════════════ */
+
+/* PAGE HEADER */
+.page-header {
+  margin-bottom: 24px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+/* BUTTONS (plain HTML buttons that use .btn) */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  font-family: "Plus Jakarta Sans", sans-serif;
+}
+.btn-primary {
+  background: var(--accent);
+  color: #fff;
+}
+.btn-primary:hover {
+  background: var(--accent2);
+}
+.btn-secondary {
+  background: var(--surface3);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+.btn-secondary:hover {
+  background: var(--border);
+  border-color: var(--border2);
+}
+.btn-success {
+  background: var(--accent3);
+  color: #fff;
+}
+.btn-success:hover {
+  background: #059669;
+}
+.btn-danger {
+  background: var(--danger);
+  color: #fff;
+}
+.btn-warn {
+  background: var(--warn);
+  color: #fff;
+}
+.btn-ghost {
+  background: transparent;
+  color: var(--text2);
+  border: 1px solid var(--border);
+}
+.btn-ghost:hover {
+  background: var(--surface3);
+  color: var(--text);
+}
+.btn-sm {
+  padding: 5px 10px;
+  font-size: 12px;
+}
+.btn-xs {
+  padding: 3px 8px;
+  font-size: 11px;
+  border-radius: 4px;
+}
+.btn-icon {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  justify-content: center;
+}
+
+/* BADGES */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 9px;
+  border-radius: 99px;
+  font-size: 11px;
+  font-weight: 600;
+  font-family: "Plus Jakarta Sans", sans-serif;
+}
+.badge-green {
+  background: rgba(5, 150, 105, 0.12);
+  color: #047857;
+}
+.badge-red {
+  background: rgba(220, 38, 38, 0.12);
+  color: #b91c1c;
+}
+.badge-blue {
+  background: rgba(37, 99, 235, 0.12);
+  color: #1d4ed8;
+}
+.badge-warn {
+  background: rgba(217, 119, 6, 0.12);
+  color: #b45309;
+}
+.badge-purple {
+  background: rgba(109, 40, 217, 0.12);
+  color: #6d28d9;
+}
+.badge-gray {
+  background: rgba(107, 114, 128, 0.1);
+  color: var(--text2);
+}
+.badge-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+/* SECTION CARD */
+.section-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-bottom: 16px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+}
+.section-card-header {
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.section-card-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text);
+}
+.section-card-body {
+  padding: 16px;
+}
+
+/* CANDIDATE / PROFILE CARD */
+.candidate-card {
+  background: var(--surface3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px;
+  font-size: 12px;
+}
+
+/* TABS (plain HTML tabs) */
+.tabs {
+  display: flex;
+  gap: 0;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 20px;
+}
+.tab {
+  padding: 10px 16px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text2);
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+}
+.tab:hover {
+  color: var(--text);
+}
+.tab.active {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+/* ALERTS */
+.alert {
+  display: flex;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  margin-bottom: 16px;
+  font-size: 13px;
+}
+.alert-info {
+  background: rgba(37, 99, 235, 0.08);
+  border: 1px solid rgba(37, 99, 235, 0.2);
+  color: #1e40af;
+}
+.alert-success {
+  background: rgba(5, 150, 105, 0.08);
+  border: 1px solid rgba(5, 150, 105, 0.2);
+  color: #065f46;
+}
+.alert-warn {
+  background: rgba(217, 119, 6, 0.08);
+  border: 1px solid rgba(217, 119, 6, 0.2);
+  color: #92400e;
+}
+
+/* FORM SECTION */
+.form-section {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  margin-bottom: 16px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+}
+.form-section-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+}
+.form-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+/* WEIGHT ROWS */
+.weight-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+}
+.weight-row:last-child {
+  border-bottom: none;
+}
+.weight-name {
+  font-size: 13px;
+  font-weight: 500;
+  width: 160px;
+  flex-shrink: 0;
+}
+.weight-slider-wrap {
+  flex: 1;
+}
+.weight-val {
+  font-family: "Courier New", monospace;
+  font-size: 12px;
+  color: var(--accent);
+  width: 35px;
+  text-align: right;
+}
+
+/* ─── SIDEBAR (visual only; flex layout handled by the React shell) ─── */
+.sidebar-logo {
+  padding: 18px 16px 14px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.logo-icon {
+  width: 32px;
+  height: 32px;
+  background: var(--accent);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  flex-shrink: 0;
+  color: #fff;
+}
+.logo-text {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--text);
+}
+.logo-text span {
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--text2);
+  display: block;
+}
+.nav-section {
+  padding: 8px 8px 0;
+}
+.nav-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text3);
+  padding: 10px 8px 6px;
+}
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  margin-bottom: 1px;
+  color: var(--text2);
+  font-size: 13px;
+  font-weight: 500;
+  position: relative;
+}
+.nav-item:hover {
+  background: var(--surface3);
+  color: var(--text);
+}
+.nav-item.active {
+  background: #eef3fd;
+  color: var(--accent);
+}
+.nav-item.active::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 60%;
+  width: 3px;
+  background: var(--accent);
+  border-radius: 0 3px 3px 0;
+}
+.nav-item .nav-icon {
+  font-size: 16px;
+  width: 20px;
+  text-align: center;
+  flex-shrink: 0;
+}
+.nav-item .nav-badge {
+  margin-left: auto;
+  background: var(--accent);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 600;
+  padding: 1px 6px;
+  border-radius: 9px;
+}
+.sidebar-footer {
+  margin-top: auto;
+  padding: 12px 8px;
+  border-top: 1px solid var(--border);
+}
+.user-pill {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+.user-pill:hover {
+  background: var(--surface3);
+}
+.user-avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+  color: #fff;
+  flex-shrink: 0;
+}
+.user-name {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text);
+}
+.user-role {
+  font-size: 10px;
+  color: var(--text2);
+}
+
+/* ─── TOPBAR ─── */
+.topbar-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--text2);
+}
+.topbar-breadcrumb .crumb-current {
+  color: var(--text);
+}
+.topbar-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 6px 12px;
+  font-size: 12px;
+  color: var(--text2);
+}
+.topbar-search input {
+  background: none;
+  border: none;
+  outline: none;
+  color: var(--text);
+  font-size: 12px;
+  width: 160px;
+}
+
+/* ─── STATS ─── */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+  margin-bottom: 24px;
+}
+.stat-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+}
+.stat-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text3);
+  margin-bottom: 8px;
+}
+.stat-value {
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: var(--text);
+}
+.stat-value.green {
+  color: var(--accent3);
+}
+.stat-value.blue {
+  color: var(--accent);
+}
+.stat-value.warn {
+  color: var(--warn);
+}
+.stat-value.red {
+  color: var(--danger);
+}
+.stat-value.purple {
+  color: var(--purple);
+}
+.stat-delta {
+  font-size: 11px;
+  color: var(--text2);
+  margin-top: 4px;
+}
+.stat-delta.up {
+  color: var(--accent3);
+}
+
+thead tr:first-child th {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: white;
+}
+
+thead tr:nth-child(2) th {
+    position: sticky;
+    top: 40px; /* height of first row */
+    z-index: 20;
+    background: white;
+}
+
+/* ─── TABLE WRAP / TOOLBAR / FILTER / PAGINATION BAR ─── */
+.table-wrap {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+}
+.table-toolbar {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.table-filter {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 5px 10px;
+  font-size: 12px;
+  color: var(--text2);
+}
+.table-filter input,
+.table-filter select {
+  background: none;
+  border: none;
+  outline: none;
+  color: var(--text);
+  font-size: 12px;
+}
+.pg-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 16px;
+  border-top: 1px solid var(--border);
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* ─── STATUS DOT ─── */
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: inline-block;
+}
+.status-dot.green {
+  background: var(--accent3);
+}
+.status-dot.red {
+  background: var(--danger);
+}
+.status-dot.warn {
+  background: var(--warn);
+}
+/* ─── Override: don't let the generic sticky-header rules above bleed
+   into antd tables. antd's own scroll.y already handles a synced,
+   properly-measured sticky header via a separate .ant-table-header
+   wrapper — it doesn't need (and breaks under) manual position/top/
+   z-index on individual <tr> elements. ─── */
+.ant-table-thead tr:first-child th,
+.ant-table-thead tr:nth-child(2) th {
+  position: static;
+  top: auto;
+  z-index: auto;
+  background: inherit;
+}
+/* ─── AUDIT FEED ─── */
+.audit-item {
+  display: flex;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+.audit-item:last-child {
+  border-bottom: none;
+}
+.audit-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+.audit-body {
+  flex: 1;
+}
+.audit-title {
+  font-size: 13px;
+  font-weight: 500;
+  margin-bottom: 2px;
+  color: var(--text);
+}
+.audit-meta {
+  font-size: 11px;
+  color: var(--text2);
+}
+
+/* ─── MISC ─── */
+.cell-mono {
+  font-family: "Courier New", monospace;
+  font-size: 12px;
+}
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--text2);
+}
+
+/* ─── Loading spinner only (kept so loaders still rotate) ─── */
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #fafafa;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d5d4d4;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #ecf4ff;
+}
+
+/* Thin, attractive scrollbar for wide data tables (esp. horizontal scroll). */
+.thin-scroll {
+  scrollbar-width: thin; /* Firefox */
+  scrollbar-color: #b0b0b0 transparent; /* Firefox: thumb / track */
+}
+
+.thin-scroll::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+.thin-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.thin-scroll::-webkit-scrollbar-thumb {
+  background: #c4c4c4;
+  border-radius: 9999px;
+}
+
+.thin-scroll::-webkit-scrollbar-thumb:hover {
+  background: #9e9e9e;
+}
+
+.thin-scroll::-webkit-scrollbar-corner {
+  background: transparent;
+}
