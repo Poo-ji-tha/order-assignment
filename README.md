@@ -486,20 +486,7 @@ Every `.ts`, `.tsx`, `.js`, `.css` and `.html` file in this project opens with
 the same copyright banner. Only the **Purpose** line changes — it names the file
 and says in plain words what that file is for.
 
-```js
-/* ********************************************************************************************
- *   COPYRIGHT (C) 2026 TONAL
- *   The reproduction, transmission or use of this document/file or its
- *   contents is not permitted without  written authorization.
- *   Offenders will be liable for damages. All rights reserved.
- *---------------------------------------------------------------------------
- *   Purpose:  App.tsx file - root component that sets the theme, toast messages and routes
- *   Project:  Tonal Order Assignment Tool
- *   Version:  2.0
- *   Compiler: REACT + VITE
- *   IDE:      VS Code
- ********************************************************************************************/
-```
+
 
 Notes:
 
