@@ -480,22 +480,4 @@ environment.
 
 ---
 
-## File header standard
 
-Every `.ts`, `.tsx`, `.js`, `.css` and `.html` file in this project opens with
-the same copyright banner. Only the **Purpose** line changes — it names the file
-and says in plain words what that file is for.
-
-
-
-Notes:
-
-- In `index.html` the banner is written as an HTML comment (`<!-- … -->`) and
-  sits **immediately after** `<!doctype html>`, because the doctype must stay
-  the first line of the document.
-- JSON files (`package.json`, `tsconfig*.json`) carry **no** banner — the JSON
-  format does not allow comments.
-- Below the banner, keep the existing JSDoc summary that explains the file in
-  more detail; the banner is a legal notice, not documentation.
-
-When you add a new file, copy the banner and change only the `Purpose` line.
